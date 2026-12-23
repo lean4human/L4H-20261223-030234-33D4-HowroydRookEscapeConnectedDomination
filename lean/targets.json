@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "761114796e27d208159e18ab9efc2bc1d138a76c19001848422f90699a154adf",
-      "source": {
-        "revision": "6a6aa27a816a9ae82226d1efa1ea638f1ef3c96f",
-        "path": "README.md",
-        "sha256": "8b8c9f55cca722aa7fc84e71cd61f27c35b5219c71d6cd4abf4886bc0a625525",
-        "authors": [
-          "Andrew Howroyd"
-        ],
-        "locator": "OEIS A335445, revision 70, lines 3 to 4 and 14, connected domination with an outside vertex and its leaf",
-        "prior_credit": "Andrew Howroyd gave this relation in the comments of Nicholas Tran's A335445 on November 29, 2026."
-      },
       "reading": {
         "en": {
           "statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nForm $G_n$ by joining squares sharing a side. Add a vertex $u$ adjacent to exactly the boundary squares among the grid vertices, then a vertex $v$ adjacent only to $u$. Let $\\gamma_c(G_n)$ be the least size of a nonempty set that induces a connected subgraph and has a neighbor of every vertex outside the set. The proposed identity for all positive $n$ is\n$$a(n)+\\gamma_c(G_n)=n^2+1.$$",
@@ -35,7 +23,43 @@
           "title": "车的出界问题与添加外部顶点和叶顶点后的连通支配数",
           "value": "这个等式把车的最大数量与带有明确边界条件的图的连通支配数联系起来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "False and true in the extra summand represent the outside vertex and the leaf. Domination is required for all outside vertices and walks remain in the set. The minimum is attained and compared with every connected dominating set. Side one gives a path on three vertices.",
+        "correspondence": {
+          "conclusion": "The maximum plus the minimum connected dominating set size equals the number of cells plus one.",
+          "correspondence": "A finite set records occupied cells. Unit steps along rows and columns allow every rook path, including paths with turns. The reflexive transitive closure allows zero steps at the boundary. Every destination of a nonempty step is outside the occupied set. Any successful route can be shortened to avoid revisiting the start. The maximum includes an attaining board and comparison with every legal board. False and true in the extra summand represent the outside vertex and the leaf. Domination is required for all outside vertices and walks remain in the set. The minimum is attained and compared with every connected dominating set. Side one gives a path on three vertices.",
+          "definitions": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+          "hypotheses": "Every positive integer side length, including one.",
+          "reviewer": "site-review-bupr_IB5fsVIgdJW75_BR9qQQ8ExnvJZScgoSIzS55k",
+          "scope": "False and true in the extra summand represent the outside vertex and the leaf. Domination is required for all outside vertices and walks remain in the set. The minimum is attained and compared with every connected dominating set. Side one gives a path on three vertices.",
+          "source_statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nForm $G_n$ by joining squares sharing a side. Add a vertex $u$ adjacent to exactly the boundary squares among the grid vertices, then a vertex $v$ adjacent only to $u$. Let $\\gamma_c(G_n)$ be the least size of a nonempty set that induces a connected subgraph and has a neighbor of every vertex outside the set. The proposed identity for all positive $n$ is\n$$a(n)+\\gamma_c(G_n)=n^2+1.$$"
+        },
+        "dependencies": "Finite grids, finite sets, closure under paths, natural number arithmetic.",
+        "domains": "The side length $n$ is a positive integer. Paths may share empty squares because rooks are tested one at a time. The occupied squares may be disconnected.",
+        "evidence": {
+          "audit_sha256": "6b6529dacc5d55cb58d77e870d2856463d1b5209efe24540f37c9be72828f9d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8bafe16d7cc89f7e58186c2cbed16d52347f98bc29f195dd45a188dad3c2838c"
+        },
+        "nonvacuity": "The empty board is legal and the set of placements is finite. At side one the single rook can exit immediately.",
+        "preparer": "site-publication-6a6aa27a816a9ae82226d1efa1ea638f1ef3c96f",
+        "reviewer": "site-review-bupr_IB5fsVIgdJW75_BR9qQQ8ExnvJZScgoSIzS55k",
+        "source_sha256": "8b8c9f55cca722aa7fc84e71cd61f27c35b5219c71d6cd4abf4886bc0a625525",
+        "target_digest": "761114796e27d208159e18ab9efc2bc1d138a76c19001848422f90699a154adf"
+      },
+      "source": {
+        "authors": [
+          "Andrew Howroyd"
+        ],
+        "locator": "OEIS A335445, revision 70, lines 3 to 4 and 14, connected domination with an outside vertex and its leaf",
+        "path": "README.md",
+        "prior_credit": "Andrew Howroyd gave this relation in the comments of Nicholas Tran's A335445 on November 29, 2026.",
+        "revision": "6a6aa27a816a9ae82226d1efa1ea638f1ef3c96f",
+        "sha256": "8b8c9f55cca722aa7fc84e71cd61f27c35b5219c71d6cd4abf4886bc0a625525"
+      },
+      "state": "ready",
+      "target_digest": "761114796e27d208159e18ab9efc2bc1d138a76c19001848422f90699a154adf"
     }
   }
 }
