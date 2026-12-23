@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-030234-33D4-HowroydRookEscapeConnectedDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "761114796e27d208159e18ab9efc2bc1d138a76c19001848422f90699a154adf",
+      "source": {
+        "revision": "6a6aa27a816a9ae82226d1efa1ea638f1ef3c96f",
+        "path": "README.md",
+        "sha256": "8b8c9f55cca722aa7fc84e71cd61f27c35b5219c71d6cd4abf4886bc0a625525",
+        "authors": [
+          "Andrew Howroyd"
+        ],
+        "locator": "OEIS A335445, revision 70, lines 3 to 4 and 14, connected domination with an outside vertex and its leaf",
+        "prior_credit": "Andrew Howroyd gave this relation in the comments of Nicholas Tran's A335445 on November 29, 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Place at most one rook per square of an $n\\times n$ board. Test each rook separately, keeping every other rook fixed. It must be able to reach a boundary square by steps to empty squares sharing a side. Turns are allowed. A rook already on the boundary can leave at once. Write $a(n)$ for the largest possible number of rooks.\n\nForm $G_n$ by joining squares sharing a side. Add a vertex $u$ adjacent to exactly the boundary squares among the grid vertices, then a vertex $v$ adjacent only to $u$. Let $\\gamma_c(G_n)$ be the least size of a nonempty set that induces a connected subgraph and has a neighbor of every vertex outside the set. The proposed identity for all positive $n$ is\n$$a(n)+\\gamma_c(G_n)=n^2+1.$$",
+          "title": "Rook escape and connected domination with an outside vertex and a leaf",
+          "value": "The identity relates the placement maximum to a graph invariant with explicit boundary conditions."
+        },
+        "zh": {
+          "statement": "在 $n\\times n$ 棋盘上，每格至多放一个车。逐个检查每个车，检查时其余车都不动。被检查的车必须能每步走到一个共边的空格，经过若干步到达边界。途中允许转弯，原本就在边界上的车可以直接离开。记可放置的车数的最大值为 $a(n)$。\n\n把共边的格子相连。添加顶点 $u$，使它在原网格中的邻点恰为所有边界格，再添加只与 $u$ 相邻的顶点 $v$，得到图 $G_n$。设 $\\gamma_c(G_n)$ 是满足以下条件的非空顶点集的最小大小。它诱导的子图连通，集合外每个顶点在集合内都有邻点。原文给出对所有正整数 $n$ 的等式\n$$a(n)+\\gamma_c(G_n)=n^2+1.$$",
+          "title": "车的出界问题与添加外部顶点和叶顶点后的连通支配数",
+          "value": "这个等式把车的最大数量与带有明确边界条件的图的连通支配数联系起来。"
+        }
+      }
+    }
+  }
 }
